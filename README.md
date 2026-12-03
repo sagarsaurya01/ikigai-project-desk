@@ -1,4 +1,4 @@
-# Ikigai Project Desk
+# Aikigai Project Desk
 
 Internal project command centre — a single board showing every project's health, with capacity planning. Built as a static app on Supabase.
 

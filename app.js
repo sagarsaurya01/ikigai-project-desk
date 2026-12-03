@@ -1,5 +1,5 @@
 /* ============================================================
-   Ikigai Project Desk — v1 app logic
+   Aikigai Project Desk — v1 app logic
    Runs in two modes:
      • DEMO  — no Supabase config → local sample data (click it today)
      • LIVE  — config.local.js present → real Supabase + login + RLS
@@ -108,7 +108,7 @@ function renderShell() {
   $("root").innerHTML = `
   <div class="app">
     <aside class="side">
-      <div class="brand"><div class="logo">IK</div><b>Ikigai Project Desk</b></div>
+      <div class="brand"><div class="logo">AK</div><b>Aikigai Project Desk</b></div>
       <div class="lbl">Workspace</div>
       ${over ? navItem("home","Home",'<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>') : ""}
       ${over ? navItem("projects","Projects",'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/>') : ""}
@@ -308,8 +308,8 @@ function demoSwitch(r){
 function renderLogin(sent){
   $("root").innerHTML = `
   <div class="login"><div class="loginbox">
-    <div class="logo">IK</div>
-    <h1>Ikigai Project Desk</h1>
+    <div class="logo">AK</div>
+    <h1>Aikigai Project Desk</h1>
     <p>Sign in with your work email. We'll send you a one-tap login link.</p>
     ${sent ? `<div class="hint" style="margin:0">✅ Check your email — we sent a login link to <b>${esc(sent)}</b>.</div>`
       : `<label>Email</label><input id="email" type="email" placeholder="you@company.com" autocomplete="email">
