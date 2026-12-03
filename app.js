@@ -305,25 +305,33 @@ function demoSwitch(r){
 /* ============================================================
    AUTH + BOOT
    ============================================================ */
-function renderLogin(sent){
+function renderLogin(){
   $("root").innerHTML = `
   <div class="login"><div class="loginbox">
     <div class="logo">AK</div>
     <h1>Aikigai Project Desk</h1>
-    <p>Sign in with your work email. We'll send you a one-tap login link.</p>
-    ${sent ? `<div class="hint" style="margin:0">✅ Check your email — we sent a login link to <b>${esc(sent)}</b>.</div>`
-      : `<label>Email</label><input id="email" type="email" placeholder="you@company.com" autocomplete="email">
-         <button class="btn" onclick="sendLink()">Send me a login link</button>`}
-    <div class="demohint">Internal tool · access is controlled by Supabase + row-level security.</div>
+    <p>Sign in with the email and password your admin gave you.</p>
+    <label>Email</label>
+    <input id="email" type="email" placeholder="you@company.com" autocomplete="username" onkeydown="if(event.key==='Enter')document.getElementById('pwd').focus()">
+    <label>Password</label>
+    <input id="pwd" type="password" placeholder="Your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="btn" onclick="doLogin()">Sign in</button>
+    <div class="msg err" id="loginmsg" style="margin-top:12px;text-align:center"></div>
+    <div class="demohint">Internal tool · accounts are created by your admin. Access is controlled by row-level security.</div>
   </div></div>`;
 }
-async function sendLink(){
-  const email=$("email").value.trim();
-  if(!email){return;}
-  const btn=document.querySelector('.loginbox .btn'); btn.disabled=true; btn.textContent="Sending…";
-  const {error}=await sb.auth.signInWithOtp({email, options:{emailRedirectTo:window.location.href}});
-  if(error){btn.disabled=false;btn.textContent="Send me a login link";alert(error.message);return;}
-  renderLogin(email);
+async function doLogin(){
+  const email=$("email").value.trim(), password=$("pwd").value;
+  const msg=$("loginmsg"), btn=document.querySelector('.loginbox .btn');
+  if(!email||!password){msg.textContent="Enter your email and password.";return;}
+  msg.textContent=""; btn.disabled=true; btn.textContent="Signing in…";
+  const {error}=await sb.auth.signInWithPassword({email, password});
+  if(error){
+    btn.disabled=false; btn.textContent="Sign in";
+    msg.textContent = /invalid/i.test(error.message) ? "Wrong email or password." : error.message;
+    return;
+  }
+  location.reload();
 }
 async function signOut(){ await sb.auth.signOut(); location.reload(); }
 
